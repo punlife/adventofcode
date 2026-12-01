@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using AdventOfCode2025;
+using Common.AdventOfCode;
 using CsvHelper;
 
 namespace AdventOfCode2025;

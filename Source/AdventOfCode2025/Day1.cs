@@ -2,6 +2,7 @@
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using AdventOfCode2025;
+using Common.AdventOfCode;
 
 namespace AdventOfCode2025;
 

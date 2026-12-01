@@ -2,6 +2,7 @@
 
 using System.Diagnostics;
 using AdventOfCode2024;
+using Common.AdventOfCode;
 
 var days = GetDayList();
 Console.WriteLine("-----------------------------------------------Advent of Code:2024-----------------------------------------------");

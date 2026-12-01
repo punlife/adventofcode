@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using System.Text.RegularExpressions;
+using Common.AdventOfCode;
 
 namespace AdventOfCode2025;
 

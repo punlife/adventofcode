@@ -1,4 +1,5 @@
 using AdventOfCode2024;
+using Common.AdventOfCode;
 
 namespace Tests;
 

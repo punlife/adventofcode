@@ -1,4 +1,6 @@
-﻿namespace AdventOfCode2024;
+﻿using Common.AdventOfCode;
+
+namespace AdventOfCode2024;
 
 public class Day1 : Day
 {

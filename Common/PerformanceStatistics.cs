@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode2025;
+﻿namespace Common.AdventOfCode;
 
 public class PerformanceStatistics
 {

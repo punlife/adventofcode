@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Common.AdventOfCode;
 
 namespace AdventOfCode2024;
 

@@ -1,4 +1,5 @@
 using AdventOfCode2025;
+using Common.AdventOfCode;
 
 namespace Tests;
 
@@ -28,6 +29,10 @@ public class Aoc25Tests
         new object[] { new Day3(), 357, 3121910778619 },
         new object[] { new Day4(), 13, 43 },
         new object[] { new Day5(), 3, 14 },
-        new object[] { new Day6(), 4277556, 3263827 }
+        new object[] { new Day6(), 4277556, 3263827 },
+        new object[] { new Day7(), 21, -1 },
+        new object[] { new Day8(), 40, -1 },
+        new object[] { new Day9(), 50, -1 },
+        new object[] { new Day10(), 7, -1 }
     };
 }

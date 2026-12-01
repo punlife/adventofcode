@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode2024;
+﻿namespace Common.AdventOfCode;
 
 public interface Day
 {

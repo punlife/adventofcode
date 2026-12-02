@@ -16,7 +16,7 @@ public class AocRunner
     {
         var performanceStatistics = RunPerformanceTestForTask(taskToRun);
 
-        Console.WriteLine("Average Execution over {0} runs: {1}ms\t | Fastest Execution: {2}ms\t | Slowest Execution: {3}ms\t ",
+        Console.WriteLine("Average Execution over {0} runs: {1:0.0000}ms\t | Fastest Execution: {2:0.0000}ms\t | Slowest Execution: {3:0.0000}ms\t ",
             performanceStatistics.RunCount, performanceStatistics.AverageTime, performanceStatistics.MinTime, performanceStatistics.MaxTime);
         
     }
@@ -24,16 +24,16 @@ public class AocRunner
     public static PerformanceStatistics RunPerformanceTestForTask(Action taskToRun)
     {
         var runCount = 100;
-        var times = new List<long>();
-        var maxTime = 0l;
-        var minTime = long.MaxValue;
+        var times = new List<double>();
+        var maxTime = 0d;
+        var minTime = double.MaxValue;
         for (var i = 0; i < runCount; i++)
         {
             var stopwatchTask = Stopwatch.StartNew();
             taskToRun.Invoke();
             stopwatchTask.Stop();
 
-            var currentTime = stopwatchTask.ElapsedMilliseconds;
+            var currentTime = stopwatchTask.Elapsed.TotalMilliseconds;
             times.Add(currentTime);
             if (maxTime < currentTime)
                 maxTime = currentTime;

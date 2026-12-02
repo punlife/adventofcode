@@ -21,7 +21,7 @@ class Program
         }
     }
 
-    static List<Day> GetDayList() => [new Day1()];
+    static List<Day> GetDayList() => [new Day1(), new Day2()];
 
     static string[] GetTestDataPath(string name)
     {

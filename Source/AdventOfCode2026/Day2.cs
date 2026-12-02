@@ -26,44 +26,50 @@ public class Day2 : Day
 
     public long RunTask2(string[] input)
     {
-        var sequence = input[0];
         var characterFrequency = GetFrequencySequence(input[0]);
     
         var waypoints = "roygbv";
         var waypointsLength = waypoints.Length;
         var waypointIndexes = GetIndexLookupDictionary(waypoints);
-        var totalDistance = 0;
-        var lastCharacter = 'r';
+        var totalDistance = 0l;
         
-        
-        for (var index = 0; index < sequence.Length; index++)
+        var lastColourIndex = 0;
+        var nextColourIndex = 0;
+        var remainingColours = characterFrequency.Count;
+        while (remainingColours > 0 )
         {
-            var pair = waypoints
-                .Where(Character => characterFrequency.ContainsKey(Character) && characterFrequency[Character] > 0)
-                .Select(Character => new { Character, Distance = GetCurrentDistanceTravelled(waypointIndexes[lastCharacter], waypointIndexes[Character], waypointsLength) })
-                .MaxBy(p => p.Distance);
-            
-            totalDistance += pair.Distance;
-            lastCharacter = pair.Character;
-            characterFrequency[lastCharacter] -= 1;
+            if (characterFrequency.ContainsKey(waypoints[nextColourIndex]) && characterFrequency[waypoints[nextColourIndex]] > 0)
+            {
+                var colour = waypoints[nextColourIndex];
+                var amountLeft = characterFrequency[colour];
+                var distance = GetCurrentDistanceTravelled(lastColourIndex, nextColourIndex, waypointsLength);
+                var distanceForColour = distance + waypointsLength * (amountLeft - 1);
+                
+                characterFrequency[colour] = 0;
+                lastColourIndex = waypointIndexes[colour];
+                remainingColours--;
+                
+                totalDistance += distanceForColour;
+            }
+            else
+            {
+                nextColourIndex = lastColourIndex == 0 
+                    ? waypointsLength - 1 
+                    : nextColourIndex - 1;
+            }
         }
 
         return totalDistance;
     }
 
-    static int GetCurrentDistanceTravelled(int lastIndex, int indexOfWaypoint, int waypointsLength)
+    static int GetCurrentDistanceTravelled(int current, int destination, int waypointsLength)
     {
         /*
-         * index = 0, destination = 4, destination - index = distance travelled
-         * index = 5, destination = 5, waypointLength (roundtrip) = distance travelled
-         * index = 3, destination = 1, waypointLength + destination - index =
+         * index = 0, destination = 4, ((4 - 0 + 5 = 9) % 6 = 3) + 1 = 4
+         * index = 5, destination = 5, ((5 - 5 + 5 = 5) % 6 = 5) + 1 = 6
+         * index = 3, destination = 1, ((1 - 3 + 5 = 3) % 6 = 3) + 1 = 4
          */
-            var distanceTravelled = 0;
-            if (lastIndex == indexOfWaypoint)
-                return waypointsLength;
-            if (lastIndex < indexOfWaypoint)
-                return indexOfWaypoint - lastIndex;
-            return waypointsLength + indexOfWaypoint - lastIndex;
+        return (destination - current + (waypointsLength-1)) % waypointsLength + 1;
     }
     
     static Dictionary<char, int> GetIndexLookupDictionary(string waypoints)
